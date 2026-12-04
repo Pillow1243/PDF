@@ -42,7 +42,13 @@ jobs:
           sdkmanager --list | head -20
 
       - name: Build debug APK (no secrets needed)
-        run: flutter build apk --debug
+        run: |
+          flutter build apk --debug 2>&1 | tee build-apk.log
+          if [ -s build-apk.log ]; then
+            cat build-apk.log | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+          fi
 
       - name: Rename debug APK
         run: cp build/app/outputs/flutter-apk/app.apk build/app/outputs/flutter-apk/bargon-debug-1.0.0.apk
