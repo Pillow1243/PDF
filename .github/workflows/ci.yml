@@ -64,13 +64,32 @@ jobs:
         run: |
           flutter test test/golden_test.dart --concurrency=1 --update-goldens > golden.log 2>&1 || true
           cat golden.log
-          echo "--- Golden files after test ---"
-          find docs/goldens -name "*.png" -type f 2>/dev/null || echo "No PNGs found"
-          if [ -s golden.log ]; then
-            cat golden.log | while IFS= read -r line; do
+
+      - name: Commit golden baselines
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/goldens/*.png
+          if git diff --cached --quiet; then
+            echo "No new golden baselines to commit"
+          else
+            git commit -m "chore: update golden baselines"
+            git push origin HEAD
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Test (goldens, verify against baselines)
+        run: |
+          flutter test test/golden_test.dart --concurrency=1 > golden-verify.log 2>&1
+          status=$?
+          if [ $status -ne 0 ] && [ -s golden-verify.log ]; then
+            grep -E '^(══╡ EXCEPTION|Error:|FAILED|Expected:|Actual:|Bad state|Some tests failed|tests? (passed|failed))' golden-verify.log | head -60 | while IFS= read -r line; do
               echo "::error::${line}"
             done
           fi
+          cat golden-verify.log
+          exit $status
 
       - name: Upload goldens
         uses: actions/upload-artifact@v4
