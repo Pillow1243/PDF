@@ -65,9 +65,9 @@ jobs:
 
       - name: Rename debug APK
         run: |
-          APK_PATH=$(find build/app/outputs -name "app.apk" -type f 2>/dev/null | head -1)
+          APK_PATH=$(find build/app/outputs -name "*.apk" -type f 2>/dev/null | head -1)
           if [ -z "$APK_PATH" ]; then
-            echo "::error::app.apk not found in build output"
+            echo "::error::No APK found in build output"
             exit 1
           fi
           echo "Found APK at: $APK_PATH"
