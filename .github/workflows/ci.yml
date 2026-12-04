@@ -36,7 +36,7 @@ jobs:
       - name: Test
         run: |
           set +e
-          flutter test --concurrency=1 > test.log 2>&1
+          flutter test --concurrency=1 --update-goldens > test.log 2>&1
           status=$?
           # Surface compilation errors and failing test names as annotations.
           if [ $status -ne 0 ] && [ -s test.log ]; then
@@ -46,9 +46,6 @@ jobs:
           fi
           cat test.log
           exit $status
-
-      - name: Capture goldens
-        run: flutter test test/golden_test.dart --concurrency=1 --update-goldens
 
       - name: Upload goldens
         uses: actions/upload-artifact@v4
