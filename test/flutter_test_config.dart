@@ -25,9 +25,8 @@ Future<void> loadFonts() async {
   }
   for (final family in loaded.keys) {
     final data = loaded[family]!;
-    final font = Font(data.buffer.asUint8List());
     final loader = FontLoader(family);
-    loader.addFont(font);
+    loader.addFont(data);
     await loader.load();
   }
 }
