@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Ink;
 
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/tokens.dart';
