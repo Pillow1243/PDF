@@ -41,25 +41,23 @@ jobs:
             test/tool_index_test.dart \
             test/numerals_test.dart \
             test/widget_test.dart \
-            --concurrency=1 > test.log 2>&1
-          status=$?
-          if [ $status -ne 0 ] && [ -s test.log ]; then
-            cat test.log | while IFS= read -r line; do
+            --concurrency=1 2>&1 | tee test.log
+          status=${PIPESTATUS[0]}
+          if [ $status -ne 0 ]; then
+            grep -E '^(══╡ EXCEPTION|Error:|FAILED|Expected:|Actual:|Bad state|Some tests failed|tests? (passed|failed))' test.log | head -60 | while IFS= read -r line; do
               echo "::error::${line}"
             done
           fi
-          cat test.log
           exit $status
 
       - name: Test (goldens, create baselines)
         run: |
-          flutter test test/golden_test.dart --concurrency=1 --update-goldens > golden.log 2>&1 || true
+          flutter test test/golden_test.dart --concurrency=1 --update-goldens 2>&1 | tee golden.log || true
           if [ -s golden.log ]; then
-            cat golden.log | while IFS= read -r line; do
+            grep -E '^(══╡ EXCEPTION|Error:|FAILED|Expected:|Actual:|Bad state|Missing golden|Some tests failed|tests? (passed|failed))' golden.log | head -60 | while IFS= read -r line; do
               echo "::error::${line}"
             done
           fi
-          cat golden.log
 
       - name: Upload goldens
         uses: actions/upload-artifact@v4

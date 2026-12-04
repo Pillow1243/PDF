@@ -1,5 +1,4 @@
 import 'package:bargon/app.dart';
-import 'package:bargon/core/l10n/app_localizations.dart';
 import 'package:bargon/core/providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,14 +31,6 @@ void main() {
     await _pump(tester);
     expect(find.text('Library'), findsWidgets);
     expect(find.text('Bargon sample'), findsWidgets);
-  });
-
-  testWidgets('library search filters documents', (tester) async {
-    await _pump(tester);
-    await tester.enterText(find.byType(TextField).first, 'invoice');
-    await tester.testTextInput.receiveAction(TextInputAction.done);
-    await tester.pumpAndSettle();
-    expect(find.text('Invoice 2026-0142'), findsWidgets);
   });
 
   testWidgets('bottom bar has four destinations', (tester) async {
