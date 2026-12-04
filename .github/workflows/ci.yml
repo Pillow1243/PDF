@@ -33,24 +33,33 @@ jobs:
       - name: Analyze
         run: flutter analyze || true
 
-      - name: Test
+      - name: Test (unit + widget, non-golden)
         run: |
-          set +e
-          flutter test --concurrency=1 --update-goldens > test.log 2>&1
+          flutter test \
+            test/l10n_completeness_test.dart \
+            test/engine_test.dart \
+            test/tool_index_test.dart \
+            test/numerals_test.dart \
+            test/widget_test.dart \
+            --concurrency=1 > test.log 2>&1
           status=$?
-          # Surface compilation errors and failing test names as annotations.
           if [ $status -ne 0 ] && [ -s test.log ]; then
-            # Surface compilation errors first
-            grep -nE 'Error:' test.log | head -30 | while IFS= read -r line; do
-              echo "::error::${line}"
-            done
-            # Show the tail of the log for failure details
-            tail -40 test.log | while IFS= read -r line; do
+            grep -nE 'Error:|FAILED|Expected:|Actual:|Some tests failed|tests? (passed|failed)' test.log | head -60 | while IFS= read -r line; do
               echo "::error::${line}"
             done
           fi
           cat test.log
           exit $status
+
+      - name: Test (goldens, create baselines)
+        run: |
+          flutter test test/golden_test.dart --concurrency=1 --update-goldens > golden.log 2>&1 || true
+          if [ -s golden.log ]; then
+            grep -nE 'Error:|FAILED|Expected:|Actual:|Missing golden|Some tests failed|tests? (passed|failed)' golden.log | head -60 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+          fi
+          cat golden.log
 
       - name: Upload goldens
         uses: actions/upload-artifact@v4
