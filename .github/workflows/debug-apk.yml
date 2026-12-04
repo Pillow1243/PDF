@@ -48,13 +48,13 @@ jobs:
 
       - name: Build debug APK (no secrets needed)
         run: |
-          set -o pipefail
-          flutter build apk --debug 2>&1 | tee build-apk.log
-          if [ -s build-apk.log ]; then
-            cat build-apk.log | while IFS= read -r line; do
-              echo "::error::${line}"
-            done
-          fi
+          set +e
+          flutter build apk --debug > build-apk.log 2>&1
+          status=$?
+          cat build-apk.log | while IFS= read -r line; do
+            echo "::error::${line}"
+          done
+          exit $status
 
       - name: List build output directory
         run: |
