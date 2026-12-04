@@ -43,12 +43,14 @@ jobs:
 
       - name: Create local.properties for Gradle
         run: |
+          echo "ENV_FLUTTER_HOME=$FLUTTER_HOME" >> $GITHUB_STEP_SUMMARY
+          echo "ENV_PATH_CONTAINS_FLUTTER:$(echo $PATH | tr ':' '\n' | grep flutter | head -1)" >> $GITHUB_STEP_SUMMARY
           FLUTTER_DIR=$(find /opt/hostedtoolcache/flutter -maxdepth 2 -name "flutter" -type d 2>/dev/null | head -1)
           if [ -z "$FLUTTER_DIR" ]; then
             FLUTTER_DIR=$(dirname $(dirname $(which flutter)))
           fi
+          echo "FLUTTER_DIR_FOUND: $FLUTTER_DIR" >> $GITHUB_STEP_SUMMARY
           echo "flutter.sdk=$FLUTTER_DIR" > android/local.properties
-          echo "FLUTTER_DIR: $FLUTTER_DIR" >> $GITHUB_STEP_SUMMARY
           cat android/local.properties
 
       - name: Build debug APK (no secrets needed)
