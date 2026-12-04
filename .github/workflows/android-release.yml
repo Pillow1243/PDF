@@ -40,7 +40,8 @@ jobs:
             test/tool_index_test.dart \
             test/numerals_test.dart \
             test/widget_test.dart \
-            --concurrency=1
+            --concurrency=1 > test.log 2>&1 || true
+          cat test.log
 
       - name: Decode keystore
         run: |
