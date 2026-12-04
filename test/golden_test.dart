@@ -72,17 +72,17 @@ Future<void> _pumpScreen(
   await tester.pumpAndSettle();
   switch (screen) {
     case 'toolkit':
-      final element = tester.element(find.byType(MaterialApp).first);
+      final element = tester.element(find.byType(Navigator).first);
       GoRouter.of(element).go('/toolkit');
       await tester.pumpAndSettle();
       break;
     case 'settings':
-      final element = tester.element(find.byType(MaterialApp).first);
+      final element = tester.element(find.byType(Navigator).first);
       GoRouter.of(element).go('/settings');
       await tester.pumpAndSettle();
       break;
     case 'viewer':
-      final element = tester.element(find.byType(MaterialApp).first);
+      final element = tester.element(find.byType(Navigator).first);
       GoRouter.of(element).go('/library/viewer/sample');
       await tester.pumpAndSettle();
       break;
