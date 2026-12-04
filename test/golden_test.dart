@@ -82,7 +82,8 @@ Future<void> _pumpScreen(
       await tester.pumpAndSettle();
       break;
     case 'viewer':
-      await tester.tap(find.text('Bargon sample').first);
+      final element = tester.element(find.byType(MaterialApp).first);
+      GoRouter.of(element).go('/library/viewer/sample');
       await tester.pumpAndSettle();
       break;
     case 'library':
