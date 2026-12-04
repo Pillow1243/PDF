@@ -62,8 +62,11 @@ jobs:
 
       - name: Test (goldens, create baselines)
         run: |
+          mkdir -p docs/goldens
           flutter test test/golden_test.dart --concurrency=1 --update-goldens > golden.log 2>&1 || true
-          echo '=== GOLDEN LOG FULL ===' >> golden.log
+          echo '=== FILES IN docs/goldens ===' >> golden.log
+          find docs/goldens -type f >> golden.log 2>&1 || true
+          echo '=== END ===' >> golden.log
           cat golden.log
 
       - name: Commit golden baselines
