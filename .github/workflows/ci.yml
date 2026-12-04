@@ -34,7 +34,17 @@ jobs:
         run: flutter analyze || true
 
       - name: Test
-        run: flutter test --concurrency=1
+        run: |
+          set +e
+          flutter test --concurrency=1 > test.log 2>&1
+          status=$?
+          if [ $status -ne 0 ] && [ -s test.log ]; then
+            grep -E '^(FAILED|[0-9]+ (test|tests) (passed|failed)|Expected:|Actual:|Which:)' test.log | head -40 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+          fi
+          cat test.log
+          exit $status
 
       - name: Capture goldens
         run: flutter test test/golden_test.dart --concurrency=1 --update-goldens
