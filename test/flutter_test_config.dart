@@ -19,14 +19,9 @@ Future<void> loadFonts() async {
     'Vazirmatn': rootBundle.load('assets/fonts/Vazirmatn.ttf'),
     'Estedad': rootBundle.load('assets/fonts/Estedad.ttf'),
   };
-  final loaded = <String, ByteData>{};
-  for (final entry in fonts.entries) {
-    loaded[entry.key] = await entry.value;
-  }
-  for (final family in loaded.keys) {
-    final data = loaded[family]!;
+  for (final family in fonts.keys) {
     final loader = FontLoader(family);
-    loader.addFont(data);
+    loader.addFont(fonts[family]!);
     await loader.load();
   }
 }
