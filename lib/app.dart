@@ -48,7 +48,7 @@ class BargonApp extends ConsumerWidget {
       themeMode: dark ? ThemeMode.dark : ThemeMode.light,
       locale: settings.locale,
       supportedLocales: AppLocalizations.supported,
-      localizationsDelegates: const [
+      localizationsDelegates: [
         _AppLocalizationsDelegate(),
         DefaultMaterialLocalizations.delegate,
         DefaultWidgetsLocalizations.delegate,
@@ -60,7 +60,7 @@ class BargonApp extends ConsumerWidget {
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
-  const _AppLocalizationsDelegate();
+  _AppLocalizationsDelegate();
 
   @override
   bool isSupported(Locale locale) =>
