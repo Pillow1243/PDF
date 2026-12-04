@@ -43,6 +43,12 @@ jobs:
         run: |
           flutter test test/widget_test.dart --concurrency=1
 
+      - name: Diagnose Persian golden
+        run: |
+          flutter test test/golden_test.dart -r expanded --plain-name "golden library_fa_light_phone" 2>&1 | grep -E "EXCEPTION|Error:|Expected:|Actual:|Bad state|No element|GoRouter|Navigator|MaterialApp|testWidgets|══╡|RenderFlex|Viewport|Overflow" | while IFS= read -r line; do
+            echo "::error::PERSIAN_DIAG:${line}"
+          done
+
       - name: Test (goldens, create baselines)
         run: |
           mkdir -p test/goldens
