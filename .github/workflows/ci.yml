@@ -44,7 +44,7 @@ jobs:
             --concurrency=1 > test.log 2>&1
           status=$?
           if [ $status -ne 0 ] && [ -s test.log ]; then
-            grep -nE 'Error:|FAILED|Expected:|Actual:|Some tests failed|tests? (passed|failed)' test.log | head -60 | while IFS= read -r line; do
+            cat test.log | while IFS= read -r line; do
               echo "::error::${line}"
             done
           fi
@@ -55,7 +55,7 @@ jobs:
         run: |
           flutter test test/golden_test.dart --concurrency=1 --update-goldens > golden.log 2>&1 || true
           if [ -s golden.log ]; then
-            grep -nE 'Error:|FAILED|Expected:|Actual:|Missing golden|Some tests failed|tests? (passed|failed)' golden.log | head -60 | while IFS= read -r line; do
+            cat golden.log | while IFS= read -r line; do
               echo "::error::${line}"
             done
           fi
