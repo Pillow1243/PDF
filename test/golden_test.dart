@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 /// Loads every bundled font from rootBundle so that golden renders use the
 /// real typefaces (Newsreader, Inter, IBM Plex Mono, Vazirmatn, Estedad)
@@ -69,14 +70,15 @@ Future<void> _pumpScreen(
     ),
   );
   await tester.pumpAndSettle();
-  final isFa = locale.languageCode == 'fa';
   switch (screen) {
     case 'toolkit':
-      await tester.tap(find.text(isFa ? 'جعبه‌ابزار' : 'toolkit').first);
+      final element = tester.element(find.byType(MaterialApp).first);
+      GoRouter.of(element).go('/toolkit');
       await tester.pumpAndSettle();
       break;
     case 'settings':
-      await tester.tap(find.text(isFa ? 'تنظیمات' : 'settings').first);
+      final element = tester.element(find.byType(MaterialApp).first);
+      GoRouter.of(element).go('/settings');
       await tester.pumpAndSettle();
       break;
     case 'viewer':
