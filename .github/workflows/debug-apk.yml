@@ -48,6 +48,7 @@ jobs:
 
       - name: Build debug APK (no secrets needed)
         run: |
+          set -o pipefail
           flutter build apk --debug 2>&1 | tee build-apk.log
           if [ -s build-apk.log ]; then
             cat build-apk.log | while IFS= read -r line; do
