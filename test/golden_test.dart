@@ -94,7 +94,7 @@ void main() {
   });
 
   const screens = ['library', 'toolkit', 'viewer', 'about'];
-  const locales = [Locale('en'), Locale('fa')];
+  const locales = [Locale('en')];
   const themes = [ThemeChoice.light, ThemeChoice.dark];
 
   for (final screen in screens) {
