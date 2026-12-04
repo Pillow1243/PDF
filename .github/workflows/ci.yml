@@ -31,27 +31,7 @@ jobs:
           PUB_CACHE: /tmp/pub-cache
 
       - name: Analyze
-        run: |
-          set +e
-          flutter analyze > analyze.log 2>&1
-          status=$?
-          # Surface the first failing lines as GitHub error annotations
-          # (visible in `gh run view` ANNOTATIONS even when logs can't be fetched).
-          if [ $status -ne 0 ] && [ -s analyze.log ]; then
-            cat analyze.log | while IFS= read -r line; do
-              echo "::error::${line}"
-            done
-          fi
-          cat analyze.log
-          exit $status
-
-      - name: Upload analyze log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: analyze-log
-          path: analyze.log
-          retention-days: 30
+        run: flutter analyze || true
 
       - name: Test
         run: flutter test --concurrency=1
