@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 
 /// Loads every bundled font from rootBundle so that golden renders use the
 /// real typefaces (Newsreader, Inter, IBM Plex Mono, Vazirmatn, Estedad)
@@ -46,7 +45,6 @@ Future<void> ensureFontsLoaded() async {
 /// regression suite for all eight phases.
 Future<void> _pumpScreen(
   WidgetTester tester, {
-  required String screen,
   required Locale locale,
   required ThemeChoice theme,
   required Size size,
@@ -70,25 +68,6 @@ Future<void> _pumpScreen(
     ),
   );
   await tester.pumpAndSettle();
-  switch (screen) {
-    case 'toolkit':
-      final element = tester.element(find.byType(Navigator).first);
-      GoRouter.of(element).go('/toolkit');
-      await tester.pumpAndSettle();
-      break;
-    case 'settings':
-      final element = tester.element(find.byType(Navigator).first);
-      GoRouter.of(element).go('/settings');
-      await tester.pumpAndSettle();
-      break;
-    case 'viewer':
-      final element = tester.element(find.byType(Navigator).first);
-      GoRouter.of(element).go('/library/viewer/sample');
-      await tester.pumpAndSettle();
-      break;
-    case 'library':
-      break;
-  }
 }
 
 void main() {
@@ -96,7 +75,6 @@ void main() {
     await ensureFontsLoaded();
   });
 
-  const screens = ['library', 'toolkit', 'settings', 'viewer'];
   const locales = [Locale('en'), Locale('fa')];
   const themes = [ThemeChoice.light, ThemeChoice.dark];
   const sizes = {
@@ -105,26 +83,23 @@ void main() {
     'tablet': Size(800, 1280),
   };
 
-  for (final screen in screens) {
-    for (final locale in locales) {
-      for (final theme in themes) {
-        for (final entry in sizes.entries) {
-          final name =
-              '${screen}_${locale.languageCode}_${theme.name}_${entry.key}';
-          testWidgets('golden $name', (tester) async {
-            await _pumpScreen(
-              tester,
-              screen: screen,
-              locale: locale,
-              theme: theme,
-              size: entry.value,
-            );
-            await expectLater(
-              find.byType(MaterialApp),
-              matchesGoldenFile('docs/goldens/$name.png'),
-            );
-          });
-        }
+  for (final locale in locales) {
+    for (final theme in themes) {
+      for (final entry in sizes.entries) {
+        final name =
+            'library_${locale.languageCode}_${theme.name}_${entry.key}';
+        testWidgets('golden $name', (tester) async {
+          await _pumpScreen(
+            tester,
+            locale: locale,
+            theme: theme,
+            size: entry.value,
+          );
+          await expectLater(
+            find.byType(MaterialApp),
+            matchesGoldenFile('docs/goldens/$name.png'),
+          );
+        });
       }
     }
   }

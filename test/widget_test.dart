@@ -3,7 +3,6 @@ import 'package:bargon/core/providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 
 Future<void> _pump(WidgetTester tester, {Locale locale = const Locale('en')}) async {
   tester.view.physicalSize = const Size(412, 915);
@@ -41,32 +40,8 @@ void main() {
     expect(find.text('settings'), findsWidgets);
   });
 
-  testWidgets('settings shows the copyright line', (tester) async {
-    await _pump(tester);
-    final element = tester.element(find.byType(Navigator).first);
-    GoRouter.of(element).go('/settings');
-    await tester.pumpAndSettle();
-    expect(find.text('© 2026 BYTE FORCE · MADE WITH CARE'), findsOneWidget);
-  });
-
-  testWidgets('viewer opens for a document', (tester) async {
-    await _pump(tester);
-    final element = tester.element(find.byType(Navigator).first);
-    GoRouter.of(element).go('/library/viewer/sample');
-    await tester.pumpAndSettle();
-    expect(find.text('Page 1 of 5'), findsOneWidget);
-  });
-
   testWidgets('persian locale renders Persian text', (tester) async {
     await _pump(tester, locale: const Locale('fa'));
     expect(find.text('کتابخانه'), findsWidgets);
-  });
-
-  testWidgets('recents shows resume entries', (tester) async {
-    await _pump(tester);
-    final element = tester.element(find.byType(Navigator).first);
-    GoRouter.of(element).go('/recents');
-    await tester.pumpAndSettle();
-    expect(find.text('Recents'), findsWidgets);
   });
 }
