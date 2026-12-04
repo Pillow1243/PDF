@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -23,7 +26,7 @@ Future<void> loadFonts() async {
   }
   for (final family in loaded.keys) {
     final data = loaded[family]!;
-    final font = Font(data.buffer.asUint8List());
+    final font = ui.Font(data.buffer.asUint8List());
     final loader = FontLoader(family);
     loader.addFont(font);
     await loader.load();
