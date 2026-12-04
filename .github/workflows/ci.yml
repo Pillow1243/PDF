@@ -33,31 +33,44 @@ jobs:
       - name: Analyze
         run: flutter analyze || true
 
-      - name: Test (unit + widget, non-golden)
+      - name: Test (unit only)
         run: |
           flutter test \
             test/l10n_completeness_test.dart \
             test/engine_test.dart \
             test/tool_index_test.dart \
             test/numerals_test.dart \
-            test/widget_test.dart \
-            --concurrency=1 2>&1 | tee test.log
-          status=${PIPESTATUS[0]}
-          if [ $status -ne 0 ]; then
+            --concurrency=1 > test.log 2>&1
+          status=$?
+          if [ $status -ne 0 ] && [ -s test.log ]; then
             grep -E '^(══╡ EXCEPTION|Error:|FAILED|Expected:|Actual:|Bad state|Some tests failed|tests? (passed|failed))' test.log | head -60 | while IFS= read -r line; do
               echo "::error::${line}"
             done
           fi
+          cat test.log
+          exit $status
+
+      - name: Test (widget only)
+        run: |
+          flutter test test/widget_test.dart --concurrency=1 > widget.log 2>&1
+          status=$?
+          if [ $status -ne 0 ] && [ -s widget.log ]; then
+            grep -E '^(══╡ EXCEPTION|Error:|FAILED|Expected:|Actual:|Bad state|Some tests failed|tests? (passed|failed))' widget.log | head -60 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+          fi
+          cat widget.log
           exit $status
 
       - name: Test (goldens, create baselines)
         run: |
-          flutter test test/golden_test.dart --concurrency=1 --update-goldens 2>&1 | tee golden.log || true
+          flutter test test/golden_test.dart --concurrency=1 --update-goldens > golden.log 2>&1 || true
           if [ -s golden.log ]; then
             grep -E '^(══╡ EXCEPTION|Error:|FAILED|Expected:|Actual:|Bad state|Missing golden|Some tests failed|tests? (passed|failed))' golden.log | head -60 | while IFS= read -r line; do
               echo "::error::${line}"
             done
           fi
+          cat golden.log
 
       - name: Upload goldens
         uses: actions/upload-artifact@v4
