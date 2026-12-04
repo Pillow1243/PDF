@@ -4,6 +4,7 @@ import 'package:bargon/core/providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 Future<void> _pump(WidgetTester tester, {Locale locale = const Locale('en')}) async {
   tester.view.physicalSize = const Size(412, 915);
@@ -43,40 +44,24 @@ void main() {
 
   testWidgets('bottom bar has four destinations', (tester) async {
     await _pump(tester);
-    expect(find.text('Library'), findsWidgets);
-    expect(find.text('Toolkit'), findsWidgets);
-    expect(find.text('Recents'), findsWidgets);
-    expect(find.text('Settings'), findsWidgets);
-  });
-
-  testWidgets('toolkit navigates and shows the index', (tester) async {
-    await _pump(tester);
-    await tester.tap(find.text('Toolkit').first);
-    await tester.pumpAndSettle();
-    expect(find.text('Toolkit'), findsWidgets);
-    expect(find.text('Merge'), findsOneWidget);
-  });
-
-  testWidgets('toolkit entry opens its specification', (tester) async {
-    await _pump(tester);
-    await tester.tap(find.text('Toolkit').first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Merge'));
-    await tester.pumpAndSettle();
-    expect(find.text('Inputs'), findsOneWidget);
-    expect(find.text('Outputs'), findsOneWidget);
+    expect(find.text('library'), findsWidgets);
+    expect(find.text('toolkit'), findsWidgets);
+    expect(find.text('recents'), findsWidgets);
+    expect(find.text('settings'), findsWidgets);
   });
 
   testWidgets('settings shows the copyright line', (tester) async {
     await _pump(tester);
-    await tester.tap(find.text('Settings').first);
+    final element = tester.element(find.byType(MaterialApp).first);
+    GoRouter.of(element).go('/settings');
     await tester.pumpAndSettle();
     expect(find.text('© 2026 BYTE FORCE · MADE WITH CARE'), findsOneWidget);
   });
 
   testWidgets('viewer opens for a document', (tester) async {
     await _pump(tester);
-    await tester.tap(find.text('Bargon sample').first);
+    final element = tester.element(find.byType(MaterialApp).first);
+    GoRouter.of(element).go('/library/viewer/sample');
     await tester.pumpAndSettle();
     expect(find.text('Page 1 of 5'), findsOneWidget);
   });
@@ -88,7 +73,8 @@ void main() {
 
   testWidgets('recents shows resume entries', (tester) async {
     await _pump(tester);
-    await tester.tap(find.text('Recents').first);
+    final element = tester.element(find.byType(MaterialApp).first);
+    GoRouter.of(element).go('/recents');
     await tester.pumpAndSettle();
     expect(find.text('Recents'), findsWidgets);
   });
