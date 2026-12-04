@@ -354,18 +354,20 @@ class _PlaceholderPage extends StatelessWidget {
     return Container(
       color: p.bg,
       padding: const EdgeInsets.all(10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(title, maxLines: 2, overflow: TextOverflow.ellipsis,
-              style: Tokens.display(15, context.locale, color: p.ink)),
-          const SizedBox(height: 8),
-          for (var i = 0; i < 5; i++) ...[
-            Container(height: 3, color: p.rule, margin: const EdgeInsets.only(bottom: 5)),
-            if (i < 4) const SizedBox(height: 2),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(title, maxLines: 2, overflow: TextOverflow.ellipsis,
+                style: Tokens.display(15, context.locale, color: p.ink)),
+            const SizedBox(height: 8),
+            for (var i = 0; i < 5; i++) ...[
+              Container(height: 3, color: p.rule, margin: const EdgeInsets.only(bottom: 5)),
+              if (i < 4) const SizedBox(height: 2),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
