@@ -89,7 +89,8 @@ Future<void> _pumpScreen(
 
 void main() {
   setUpAll(() async {
-    await ensureFontsLoaded();
+    // Font loading disabled for debugging Persian issue
+    // await ensureFontsLoaded();
   });
 
   const screens = ['library', 'toolkit', 'viewer', 'about'];
