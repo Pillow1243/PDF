@@ -32,8 +32,8 @@ Future<void> ensureFontsLoaded() async {
   if (!_fontCompleter.isCompleted) {
     try {
       await loadFonts();
-    } catch (_) {
-      // Fonts may already be registered; proceed anyway.
+    } catch (e, s) {
+      debugPrint('Font load error: $e\n$s');
     }
     _fontCompleter.complete();
   }
@@ -113,17 +113,24 @@ void main() {
           final name =
               '${screen}_${locale.languageCode}_${theme.name}_${entry.key}';
           testWidgets('golden $name', (tester) async {
-            await _pumpScreen(
-              tester,
-              screen: screen,
-              locale: locale,
-              theme: theme,
-              size: entry.value,
-            );
-            await expectLater(
-              find.byType(MaterialApp),
-              matchesGoldenFile('docs/goldens/$name.png'),
-            );
+            try {
+              await _pumpScreen(
+                tester,
+                screen: screen,
+                locale: locale,
+                theme: theme,
+                size: entry.value,
+              );
+              await expectLater(
+                find.byType(MaterialApp),
+                matchesGoldenFile('docs/goldens/$name.png'),
+              );
+            } catch (e, s) {
+              debugPrint('=== GOLDEN FAILURE: $name ===');
+              debugPrint('$e');
+              debugPrint('$s');
+              rethrow;
+            }
           });
         }
       }

@@ -63,6 +63,7 @@ jobs:
       - name: Test (goldens, create baselines)
         run: |
           flutter test test/golden_test.dart --concurrency=1 --update-goldens > golden.log 2>&1 || true
+          echo '=== GOLDEN LOG FULL ===' >> golden.log
           cat golden.log
 
       - name: Commit golden baselines
