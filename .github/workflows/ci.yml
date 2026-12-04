@@ -38,8 +38,9 @@ jobs:
           set +e
           flutter test --concurrency=1 > test.log 2>&1
           status=$?
+          # Surface the failure summary and first failing test lines as annotations.
           if [ $status -ne 0 ] && [ -s test.log ]; then
-            grep -E '^(FAILED|[0-9]+ (test|tests) (passed|failed)|Expected:|Actual:|Which:)' test.log | head -40 | while IFS= read -r line; do
+            grep -nE 'FAILED|Error:|Expected:|Actual:|Which:|Some tests failed|tests failed|tests passed' test.log | head -50 | while IFS= read -r line; do
               echo "::error::${line}"
             done
           fi
