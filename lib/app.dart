@@ -52,7 +52,6 @@ class BargonApp extends ConsumerWidget {
         _AppLocalizationsDelegate(),
         DefaultMaterialLocalizations.delegate,
         DefaultWidgetsLocalizations.delegate,
-        DefaultCupertinoLocalizations.delegate,
       ],
       routerConfig: router,
     );
