@@ -55,7 +55,7 @@ void main() {
     final element = tester.element(find.byType(Navigator).first);
     GoRouter.of(element).go('/settings');
     await tester.pumpAndSettle();
-    expect(find.text('COPYRIGHT LINE'), findsWidgets);
+    expect(find.text('© 2026 BYTE FORCE · MADE WITH CARE'), findsOneWidget);
   });
 
   testWidgets('viewer opens for a document', (tester) async {
