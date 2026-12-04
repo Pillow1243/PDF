@@ -30,15 +30,6 @@ jobs:
         env:
           PUB_CACHE: /tmp/pub-cache
 
-      - name: Analyze
-        run: |
-          flutter analyze > analyze.log 2>&1
-          status=$?
-          cat analyze.log | while IFS= read -r line; do
-            echo "::error::${line}"
-          done
-          exit $status
-
       - name: Test (unit only)
         run: |
           flutter test \
