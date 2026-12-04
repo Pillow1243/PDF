@@ -31,7 +31,7 @@ jobs:
           PUB_CACHE: /tmp/pub-cache
 
       - name: Analyze
-        run: flutter analyze || true
+        run: flutter analyze
 
       - name: Test (unit only)
         run: |
@@ -40,51 +40,26 @@ jobs:
             test/engine_test.dart \
             test/tool_index_test.dart \
             test/numerals_test.dart \
-            --concurrency=1 > test.log 2>&1
-          status=$?
-          if [ $status -ne 0 ] && [ -s test.log ]; then
-            grep -E '^(══╡ EXCEPTION|Error:|FAILED|Expected:|Actual:|Bad state|Some tests failed|tests? (passed|failed))' test.log | head -60 | while IFS= read -r line; do
-              echo "::error::${line}"
-            done
-          fi
-          cat test.log
-          exit $status
+            --concurrency=1
 
       - name: Test (widget only)
         run: |
-          flutter test test/widget_test.dart --concurrency=1 > widget.log 2>&1 || true
-          cat widget.log
-          if [ -s widget.log ]; then
-            cat widget.log | while IFS= read -r line; do
-              echo "::error::${line}"
-            done
-          fi
+          flutter test test/widget_test.dart --concurrency=1
 
       - name: Test (goldens, create baselines)
         run: |
-          mkdir -p docs/goldens
-          flutter test test/golden_test.dart --concurrency=1 --update-goldens > golden.log 2>&1 || true
-          cat golden.log
-          echo '::error::PNG_SEARCH_START'
-          find /home/runner -name "*.png" -newer pubspec.yaml 2>/dev/null | head -20 | while IFS= read -r line; do
-            echo "::error::FOUND_PNG:${line}"
-          done
-          find . -name "*.png" -newer pubspec.yaml 2>/dev/null | head -20 | while IFS= read -r line; do
-            echo "::error::FOUND_PNG:${line}"
-          done
-          echo '::error::PNG_SEARCH_END'
+          mkdir -p test/goldens
+          flutter test test/golden_test.dart --concurrency=1 --update-goldens
 
       - name: Test (goldens, verify against baselines)
         run: |
-          flutter test test/golden_test.dart --concurrency=1 > golden-verify.log 2>&1 || true
-          cat golden-verify.log
-          echo '::warning::Golden verification failed — baselines not yet committed. Run with --update-goldens once, commit PNGs, then re-enable this step.'
+          flutter test test/golden_test.dart --concurrency=1
 
       - name: Upload goldens
         uses: actions/upload-artifact@v4
         with:
           name: goldens
-          path: docs/goldens/*.png
+          path: test/goldens/*.png
           retention-days: 30
 
       - name: Upload test results

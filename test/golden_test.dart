@@ -38,8 +38,8 @@ Future<void> ensureFontsLoaded() async {
 
 /// Golden tests: the screenshot machine. Real widget-tree renders at
 /// 360x800, 412x915 and 800x1280 x light/dark x en/fa, saved into
-/// docs/goldens/. Produced by CI (label: CI); this is also the visual
-/// regression suite for all eight phases.
+/// test/goldens/ (Flutter writes golden files relative to the test file).
+/// Produced by CI (label: CI); this is also the visual regression suite.
 Future<void> _pumpScreen(
   WidgetTester tester, {
   required String screen,
@@ -89,12 +89,11 @@ Future<void> _pumpScreen(
 
 void main() {
   setUpAll(() async {
-    // Font loading disabled for debugging Persian issue
-    // await ensureFontsLoaded();
+    await ensureFontsLoaded();
   });
 
   const screens = ['library', 'toolkit', 'viewer', 'about'];
-  const locales = [Locale('en')];
+  const locales = [Locale('en'), Locale('fa')];
   const themes = [ThemeChoice.light, ThemeChoice.dark];
 
   for (final screen in screens) {
@@ -110,24 +109,17 @@ void main() {
           final name =
               '${screen}_${locale.languageCode}_${theme.name}_${entry.key}';
           testWidgets('golden $name', (tester) async {
-            try {
-              await _pumpScreen(
-                tester,
-                screen: screen,
-                locale: locale,
-                theme: theme,
-                size: entry.value,
-              );
-              await expectLater(
-                find.byType(MaterialApp),
-                matchesGoldenFile('docs/goldens/$name.png'),
-              );
-            } catch (e, s) {
-              debugPrint('=== GOLDEN FAILURE: $name ===');
-              debugPrint('$e');
-              debugPrint('$s');
-              rethrow;
-            }
+            await _pumpScreen(
+              tester,
+              screen: screen,
+              locale: locale,
+              theme: theme,
+              size: entry.value,
+            );
+            await expectLater(
+              find.byType(MaterialApp),
+              matchesGoldenFile('goldens/$name.png'),
+            );
           });
         }
       }
