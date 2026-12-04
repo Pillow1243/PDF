@@ -1,0 +1,65 @@
+name: debug-apk
+
+on:
+  push:
+    branches: [ main, arena/* ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+
+      - name: Install system dependencies
+        run: sudo apt-get update -y && sudo apt-get install -y libglu1-mesa
+
+      - name: Get packages
+        run: flutter pub get || flutter pub get --verbose
+        env:
+          PUB_CACHE: /tmp/pub-cache
+
+      - name: Analyze
+        run: flutter analyze || true
+
+      - name: Build debug APK (arm64, no secrets needed)
+        run: flutter build apk --debug --target-platform android-arm64
+
+      - name: Rename debug APK
+        run: cp build/app/outputs/flutter-apk/app.apk build/app/outputs/flutter-apk/bargon-debug-1.0.0.apk
+
+      - name: Audit manifest (aapt2 badging + permissions)
+        run: |
+          aapt2 dump badging build/app/outputs/flutter-apk/app.apk > aapt2-badging.txt
+          cat aapt2-badging.txt
+          echo "--- INTERNET permission check ---"
+          if grep -q 'android.permission.INTERNET' aapt2-badging.txt; then
+            echo "::error::INTERNET permission found — Phase 0 gate violation"
+            exit 1
+          else
+            echo "OK: no INTERNET permission"
+          fi
+
+      - name: APK size breakdown (unzip -l)
+        run: |
+          unzip -l build/app/outputs/flutter-apk/app.apk | head -30
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-apk
+          path: |
+            build/app/outputs/flutter-apk/bargon-debug-1.0.0.apk
+            aapt2-badging.txt
+          retention-days: 30
