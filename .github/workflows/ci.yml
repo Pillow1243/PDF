@@ -64,6 +64,8 @@ jobs:
         run: |
           flutter test test/golden_test.dart --concurrency=1 --update-goldens > golden.log 2>&1 || true
           cat golden.log
+          echo "--- Golden files after test ---"
+          find docs/goldens -name "*.png" -type f 2>/dev/null || echo "No PNGs found"
           if [ -s golden.log ]; then
             cat golden.log | while IFS= read -r line; do
               echo "::error::${line}"
