@@ -30,13 +30,9 @@ final Completer<void> _fontCompleter = Completer<void>();
 
 Future<void> ensureFontsLoaded() async {
   if (!_fontCompleter.isCompleted) {
-    try {
-      await loadFonts();
-    } catch (e, s) {
-      debugPrint('Font load error: $e\n$s');
-    }
-    _fontCompleter.complete();
+    await loadFonts();
   }
+  _fontCompleter.complete();
   return _fontCompleter.future;
 }
 
