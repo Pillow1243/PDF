@@ -16,6 +16,7 @@ android/gradle-wrapper.jar
 android/local.properties
 android/key.properties
 android/keys/
+secrets/
 .DS_Store
 build/
 .idea/

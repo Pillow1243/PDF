@@ -20,13 +20,12 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.1
-          channel: stable
 
       - name: Install system dependencies
         run: sudo apt-get update -y && sudo apt-get install -y libglu1-mesa
 
       - name: Get packages
-        run: flutter pub get
+        run: flutter pub get || flutter pub get --verbose
         env:
           PUB_CACHE: /tmp/pub-cache
 

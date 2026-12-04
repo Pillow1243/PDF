@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'flutter_test_config.dart';
+
 /// Golden tests: the screenshot machine. Real widget-tree renders at
 /// 360x800, 412x915 and 800x1280 x light/dark x en/fa, saved into
 /// docs/goldens/. Produced by CI (label: CI); this is also the visual
@@ -54,7 +56,11 @@ Future<void> _pumpScreen(
 }
 
 void main() {
-  const screens = ['library', 'toolkit', 'settings', 'viewer'];
+  setUpAll(() async {
+  await ensureFontsLoaded();
+});
+
+const screens = ['library', 'toolkit', 'settings', 'viewer'];
   const locales = [Locale('en'), Locale('fa')];
   const themes = [ThemeChoice.light, ThemeChoice.dark];
   const sizes = {
