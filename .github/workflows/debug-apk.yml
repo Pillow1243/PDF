@@ -41,6 +41,11 @@ jobs:
           yes | sdkmanager --install "build-tools;34.0.0" "platforms;android-34" "platform-tools" || true
           sdkmanager --list | head -20
 
+      - name: Create local.properties for Gradle
+        run: |
+          echo "flutter.sdk=$(dirname $(dirname $(which flutter)))" > android/local.properties
+          cat android/local.properties
+
       - name: Build debug APK (no secrets needed)
         run: |
           flutter build apk --debug 2>&1 | tee build-apk.log
