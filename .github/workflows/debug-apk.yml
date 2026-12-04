@@ -33,6 +33,14 @@ jobs:
       - name: Analyze
         run: flutter analyze || true
 
+      - name: Flutter doctor (diagnose)
+        run: flutter doctor -v
+
+      - name: Install Android SDK build tools
+        run: |
+          yes | sdkmanager --install "build-tools;34.0.0" "platforms;android-34" "platform-tools" || true
+          sdkmanager --list | head -20
+
       - name: Build debug APK (no secrets needed)
         run: flutter build apk --debug
 
