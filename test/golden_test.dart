@@ -1,0 +1,89 @@
+import 'package:bargon/app.dart';
+import 'package:bargon/core/providers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Golden tests: the screenshot machine. Real widget-tree renders at
+/// 360x800, 412x915 and 800x1280 x light/dark x en/fa, saved into
+/// docs/goldens/. Produced by CI (label: CI); this is also the visual
+/// regression suite for all eight phases.
+Future<void> _pumpScreen(
+  WidgetTester tester, {
+  required String screen,
+  required Locale locale,
+  required ThemeChoice theme,
+  required Size size,
+}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        settingsProvider.overrideWith((ref) {
+          final n = SettingsNotifier();
+          n.setLocale(locale);
+          n.setTheme(theme);
+          n.setOnboarded();
+          return n;
+        }),
+      ],
+      child: const BargonApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  final isFa = locale.languageCode == 'fa';
+  switch (screen) {
+    case 'toolkit':
+      await tester.tap(find.text(isFa ? 'جعبه‌ابزار' : 'Toolkit').first);
+      await tester.pumpAndSettle();
+      break;
+    case 'settings':
+      await tester.tap(find.text(isFa ? 'تنظیمات' : 'Settings').first);
+      await tester.pumpAndSettle();
+      break;
+    case 'viewer':
+      await tester.tap(find.text('Bargon sample').first);
+      await tester.pumpAndSettle();
+      break;
+    case 'library':
+      break;
+  }
+}
+
+void main() {
+  const screens = ['library', 'toolkit', 'settings', 'viewer'];
+  const locales = [Locale('en'), Locale('fa')];
+  const themes = [ThemeChoice.light, ThemeChoice.dark];
+  const sizes = {
+    'phone': Size(412, 915),
+    'small': Size(360, 800),
+    'tablet': Size(800, 1280),
+  };
+
+  for (final screen in screens) {
+    for (final locale in locales) {
+      for (final theme in themes) {
+        for (final entry in sizes.entries) {
+          final name =
+              '${screen}_${locale.languageCode}_${theme.name}_${entry.key}';
+          testWidgets('golden $name', (tester) async {
+            await _pumpScreen(
+              tester,
+              screen: screen,
+              locale: locale,
+              theme: theme,
+              size: entry.value,
+            );
+            await expectLater(
+              find.byType(MaterialApp),
+              matchesGoldenFile('docs/goldens/$name.png'),
+            );
+          });
+        }
+      }
+    }
+  }
+}

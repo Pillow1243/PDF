@@ -1,0 +1,100 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R] /Count 5 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 13 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 158 >>
+stream
+BT /F1 18 Tf 56 780 Td
+(Bargon sample document) Tj
+0 -26 Td (Page one of the fixture corpus.) Tj
+0 -26 Td (The quick brown fox jumps over the lazy dog.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 13 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 149 >>
+stream
+BT /F1 18 Tf 56 780 Td
+(Second page) Tj
+0 -26 Td (Merge, split, rotate and compress all run) Tj
+0 -26 Td (against this file in the test suite.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 13 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 152 >>
+stream
+BT /F1 18 Tf 56 780 Td
+(Third page) Tj
+0 -26 Td (A calm error is better than a crash.) Tj
+0 -26 Td (Malformed input must never take the app down.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 13 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 158 >>
+stream
+BT /F1 18 Tf 56 780 Td
+(Fourth page) Tj
+0 -26 Td (Offline first. No account, no ads, no telemetry.) Tj
+0 -26 Td (Your documents never leave the device.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 13 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 118 >>
+stream
+BT /F1 18 Tf 56 780 Td
+(Fifth page) Tj
+0 -26 Td (End of the sample fixture.) Tj
+0 -26 Td (Paper, kept in order.) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+14 0 obj
+<< /Title (Bargon sample) /Author (Byte Force) /Producer (Bargon fixture generator) /Creator (Bargon) >>
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000140 00000 n 
+0000000267 00000 n 
+0000000476 00000 n 
+0000000603 00000 n 
+0000000803 00000 n 
+0000000930 00000 n 
+0000001133 00000 n 
+0000001261 00000 n 
+0000001471 00000 n 
+0000001600 00000 n 
+0000001770 00000 n 
+0000001841 00000 n 
+trailer
+<< /Size 15 /Root 1 0 R /Info 14 0 R >>
+startxref
+1962
+%%EOF
