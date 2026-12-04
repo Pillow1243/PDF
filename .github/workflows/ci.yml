@@ -40,7 +40,12 @@ jobs:
           status=$?
           # Surface compilation errors and failing test names as annotations.
           if [ $status -ne 0 ] && [ -s test.log ]; then
-            grep -nE 'Error:|FAILED|Some tests failed|[0-9]+ tests? (passed|failed)|All tests passed!' test.log | head -60 | while IFS= read -r line; do
+            # Surface compilation errors first
+            grep -nE 'Error:' test.log | head -30 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            # Surface failing test names
+            grep -nE '^\s*FAILED|^\s*\d+\)|Expected:|Actual:' test.log | head -60 | while IFS= read -r line; do
               echo "::error::${line}"
             done
           fi
