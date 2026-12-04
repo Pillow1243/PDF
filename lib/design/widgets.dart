@@ -178,7 +178,6 @@ class SheetScaffold extends StatelessWidget {
     final margin = Tokens.sideMargin(context);
     return SafeArea(
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
@@ -188,7 +187,6 @@ class SheetScaffold extends StatelessWidget {
                 if (leading != null) ...[leading!, const SizedBox(width: 8)],
                 Expanded(
                   child: Column(
-        mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(title, style: Tokens.display(26, locale, color: p.ink)),
@@ -270,7 +268,6 @@ class IndexRow extends StatelessWidget {
             ],
             Expanded(
               child: Column(
-        mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(verb, style: Tokens.body(17, locale, color: p.ink).copyWith(fontWeight: FontWeight.w600)),
@@ -319,7 +316,6 @@ class PaperThumb extends StatelessWidget {
           boxShadow: Tokens.paperShadow,
         ),
         child: Column(
-        mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
@@ -331,7 +327,6 @@ class PaperThumb extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
               child: Column(
-        mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title, maxLines: 1, overflow: TextOverflow.ellipsis,
@@ -356,10 +351,10 @@ class _PlaceholderPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    return Container(
       color: p.bg,
       padding: const EdgeInsets.all(10),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -551,7 +546,6 @@ class EmptyState extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(32),
         child: Column(
-        mainAxisSize: MainAxisSize.min,
           mainAxisSize: MainAxisSize.min,
           children: [
             InkIcon(icon, size: 48, color: p.faint),
@@ -638,7 +632,6 @@ class BottomBar extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.only(top: 8, bottom: 6),
                     child: Column(
-        mainAxisSize: MainAxisSize.min,
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         InkIcon(destinations[i].$1, size: 22,
@@ -692,7 +685,6 @@ class Rail extends StatelessWidget {
       ),
       child: SafeArea(
         child: Column(
-        mainAxisSize: MainAxisSize.min,
           children: [
             for (var i = 0; i < destinations.length; i++)
               GestureDetector(
@@ -701,7 +693,6 @@ class Rail extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   child: Column(
-        mainAxisSize: MainAxisSize.min,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       InkIcon(destinations[i].$1, size: 22,
