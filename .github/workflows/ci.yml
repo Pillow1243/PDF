@@ -32,13 +32,12 @@ jobs:
 
       - name: Analyze
         run: |
-          flutter analyze > analyze.log 2>&1 || true
+          flutter analyze > analyze.log 2>&1
+          status=$?
           cat analyze.log | while IFS= read -r line; do
             echo "::error::${line}"
           done
-          if [ -s analyze.log ]; then
-            exit 1
-          fi
+          exit $status
 
       - name: Test (unit only)
         run: |
