@@ -45,7 +45,7 @@ jobs:
 
       - name: Diagnose Persian golden
         run: |
-          flutter test test/golden_test.dart -r expanded --plain-name "golden library_fa_light_phone" 2>&1 | grep -E "EXCEPTION|Error:|Expected:|Actual:|Bad state|No element|GoRouter|Navigator|MaterialApp|testWidgets|══╡|RenderFlex|Viewport|Overflow" | while IFS= read -r line; do
+          flutter test test/golden_test.dart -r expanded --plain-name "golden library_fa_light_phone" 2>&1 | while IFS= read -r line; do
             echo "::error::PERSIAN_DIAG:${line}"
           done
 
