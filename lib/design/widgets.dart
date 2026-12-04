@@ -356,12 +356,12 @@ class _PlaceholderPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    return Container(
       color: p.bg,
       padding: const EdgeInsets.all(10),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Text(title, maxLines: 2, overflow: TextOverflow.ellipsis,
               style: Tokens.display(15, context.locale, color: p.ink)),
