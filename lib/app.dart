@@ -39,6 +39,8 @@ class BargonApp extends ConsumerWidget {
         (settings.theme == ThemeChoice.system &&
             MediaQuery.platformBrightnessOf(context) == Brightness.dark);
     final palette = dark ? PaperPalette.dark : PaperPalette.light;
+    final textDirection =
+        settings.locale.languageCode == 'fa' ? TextDirection.rtl : TextDirection.ltr;
 
     return MaterialApp.router(
       title: 'Bargon',
@@ -53,6 +55,7 @@ class BargonApp extends ConsumerWidget {
         DefaultMaterialLocalizations.delegate,
         DefaultWidgetsLocalizations.delegate,
       ],
+      textDirection: textDirection,
       routerConfig: router,
     );
   }

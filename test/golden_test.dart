@@ -72,11 +72,11 @@ Future<void> _pumpScreen(
   final isFa = locale.languageCode == 'fa';
   switch (screen) {
     case 'toolkit':
-      await tester.tap(find.text(isFa ? 'جعبه‌ابزار' : 'Toolkit').first);
+      await tester.tap(find.text(isFa ? 'جعبه‌ابزار' : 'toolkit').first);
       await tester.pumpAndSettle();
       break;
     case 'settings':
-      await tester.tap(find.text(isFa ? 'تنظیمات' : 'Settings').first);
+      await tester.tap(find.text(isFa ? 'تنظیمات' : 'settings').first);
       await tester.pumpAndSettle();
       break;
     case 'viewer':
