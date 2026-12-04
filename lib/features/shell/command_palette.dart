@@ -155,7 +155,6 @@ class _CommandPaletteState extends ConsumerState<CommandPalette> {
                               setState(() => _selected = i);
                               _run(entries);
                             },
-                            onHover: (_) => setState(() => _selected = i),
                             child: Container(
                               color: selected ? p.bg : Colors.transparent,
                               padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
