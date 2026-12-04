@@ -29,25 +29,32 @@ jobs:
         env:
           PUB_CACHE: /tmp/pub-cache
 
-      - name: Diagnose environment
+      - name: Diagnose - Flutter analyze
         run: |
-          echo "===== FLUTTER VERSION ====="
-          flutter --version
-          echo "===== FLUTTER DOCTOR ====="
-          flutter doctor -v
-          echo "===== PUB DEPS ====="
-          flutter pub deps --style=compact 2>&1 | head -60
-          echo "===== FLUTTER ANALYZE ====="
-          flutter analyze 2>&1 | tail -40
-          echo "===== TEST OUTPUT ====="
-          flutter test -r expanded 2>&1 | tail -80
-          echo "===== ANDROID TREE ====="
-          tree -L 3 android 2>/dev/null | head -60 || find android -maxdepth 3 -type f | head -60
-          echo "===== BUILD GRADLE ====="
-          sed -n '1,40p' android/app/build.gradle 2>/dev/null || echo "no build.gradle"
-          echo "===== LOCAL PROPERTIES ====="
-          sed -n '1,20p' android/local.properties 2>/dev/null || echo "no local.properties"
-          echo "===== TEST FILES ====="
-          ls -R test | head -40
-          echo "===== GIT STATUS ====="
-          git status --porcelain
+          flutter analyze 2>&1 | head -40 | while IFS= read -r line; do
+            echo "::error::ANALYZE:${line}"
+          done
+
+      - name: Diagnose - Android tree
+        run: |
+          find android -maxdepth 3 -type f 2>/dev/null | head -30 | while IFS= read -r line; do
+            echo "::error::ANDROID_FILE:${line}"
+          done
+
+      - name: Diagnose - Build.gradle head
+        run: |
+          sed -n '1,20p' android/app/build.gradle 2>/dev/null | while IFS= read -r line; do
+            echo "::error::BUILD_GRADLE:${line}"
+          done
+
+      - name: Diagnose - local.properties
+        run: |
+          cat android/local.properties 2>/dev/null | while IFS= read -r line; do
+            echo "::error::LOCAL_PROPS:${line}"
+          done || echo "::error::LOCAL_PROPS:none"
+
+      - name: Diagnose - Git status
+        run: |
+          git status --porcelain | while IFS= read -r line; do
+            echo "::error::GIT_STATUS:${line}"
+          done
