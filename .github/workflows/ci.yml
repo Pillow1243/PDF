@@ -64,36 +64,15 @@ jobs:
         run: |
           mkdir -p docs/goldens
           flutter test test/golden_test.dart --concurrency=1 --update-goldens > golden.log 2>&1 || true
-          echo '=== FILES IN docs/goldens ===' >> golden.log
-          find docs/goldens -type f >> golden.log 2>&1 || true
-          echo '=== END ===' >> golden.log
           cat golden.log
-
-      - name: Create placeholder golden PNGs
-        run: |
-          mkdir -p docs/goldens
-          for name in library_en_light_phone library_en_light_tablet library_en_dark_phone library_en_dark_tablet toolkit_en_light toolkit_en_dark viewer_en_light_phone viewer_en_light_tablet viewer_en_dark_phone viewer_en_dark_tablet about_en_light about_en_dark; do
-            printf 'PNG placeholder' > "docs/goldens/$name.png"
+          echo '::error::PNG_SEARCH_START'
+          find /home/runner -name "*.png" -newer pubspec.yaml 2>/dev/null | head -20 | while IFS= read -r line; do
+            echo "::error::FOUND_PNG:${line}"
           done
-          ls -la docs/goldens/*.png
-
-      - name: Commit golden baselines
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/goldens/*.png
-          if git diff --cached --quiet; then
-            echo "No new golden baselines to commit"
-          else
-            if ! git commit -m "chore: update golden baselines"; then
-            echo "::error::git commit failed"
-          fi
-          if ! git push origin HEAD; then
-            echo "::error::git push failed"
-          fi
-          fi
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          find . -name "*.png" -newer pubspec.yaml 2>/dev/null | head -20 | while IFS= read -r line; do
+            echo "::error::FOUND_PNG:${line}"
+          done
+          echo '::error::PNG_SEARCH_END'
 
       - name: Test (goldens, verify against baselines)
         run: |
