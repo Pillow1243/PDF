@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Ink;
 
 import '../core/theme/motion.dart';
 import '../core/theme/tokens.dart';
