@@ -1,6 +1,8 @@
 name: diagnose
 
 on:
+  push:
+    branches: [ main, arena/* ]
   workflow_dispatch:
 
 jobs:
