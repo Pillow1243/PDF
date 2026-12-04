@@ -38,7 +38,7 @@ jobs:
           # Surface the first failing lines as GitHub error annotations
           # (visible in `gh run view` ANNOTATIONS even when logs can't be fetched).
           if [ $status -ne 0 ] && [ -s analyze.log ]; then
-            head -15 analyze.log | while IFS= read -r line; do
+            cat analyze.log | while IFS= read -r line; do
               echo "::error::${line}"
             done
           fi
