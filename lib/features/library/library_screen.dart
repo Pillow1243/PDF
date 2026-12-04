@@ -50,65 +50,61 @@ class LibraryScreen extends ConsumerWidget {
           ),
         ),
       ],
-      body: Column(
-        children: [
-          Padding(
-            padding: EdgeInsets.fromLTRB(margin, 12, margin, 4),
-            child: FieldInput(
-              controller: TextEditingController(text: query),
-              hint: context.tr('librarySearchHint'),
-              prefix: InkIcon(Ink.search, size: 18, color: p.faint),
-              onSubmitted: (v) => ref.read(libraryQueryProvider.notifier).set(v),
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(margin, 12, margin, 4),
+              child: FieldInput(
+                controller: TextEditingController(text: query),
+                hint: context.tr('librarySearchHint'),
+                prefix: InkIcon(Ink.search, size: 18, color: p.faint),
+                onSubmitted: (v) => ref.read(libraryQueryProvider.notifier).set(v),
+              ),
             ),
           ),
-          Expanded(
-            child: docs.isEmpty
-                ? EmptyState(
-                    icon: Ink.library,
-                    headline: context.tr('libraryEmptyHeadline'),
-                    caption: context.tr('libraryEmptyCaption'),
-                  )
-                : ListView(
-                    padding: EdgeInsets.only(bottom: 24),
-                    children: [
-                      if (resume.isNotEmpty && query.isEmpty) ...[
-                        SectionHeader(context.tr('continueReading')),
-                        SizedBox(
-                          height: 168,
-                          child: ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            padding: EdgeInsets.symmetric(horizontal: margin),
-                            itemCount: resume.length,
-                            separatorBuilder: (_, __) => const SizedBox(width: 12),
-                            itemBuilder: (context, i) => SizedBox(
-                              width: 120,
-                              child: _DocCard(doc: resume[i]),
-                            ),
-                          ),
-                        ),
-                      ],
-                      SectionHeader(context.tr('allDocuments')),
-                      if (viewMode == LibraryViewMode.grid)
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: margin),
-                          child: GridView.builder(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 3,
-                              mainAxisSpacing: 12,
-                              crossAxisSpacing: 12,
-                              childAspectRatio: 0.72,
-                            ),
-                            itemCount: docs.length,
-                            itemBuilder: (context, i) => _DocCard(doc: docs[i]),
-                          ),
-                        )
-                      else
-                        for (final doc in docs) _DocRow(doc: doc),
-                    ],
+          if (resume.isNotEmpty && query.isEmpty) ...[
+            SliverToBoxAdapter(child: SectionHeader(context.tr('continueReading'))),
+            SliverToBoxAdapter(
+              child: SizedBox(
+                height: 168,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.symmetric(horizontal: margin),
+                  itemCount: resume.length,
+                  separatorBuilder: (_, __) => const SizedBox(width: 12),
+                  itemBuilder: (context, i) => SizedBox(
+                    width: 120,
+                    child: _DocCard(doc: resume[i]),
                   ),
-          ),
+                ),
+              ),
+            ),
+          ],
+          SliverToBoxAdapter(child: SectionHeader(context.tr('allDocuments'))),
+          if (viewMode == LibraryViewMode.grid)
+            SliverPadding(
+              padding: EdgeInsets.symmetric(horizontal: margin),
+              sliver: SliverGrid(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: 0.72,
+                ),
+                delegate: SliverChildBuilderDelegate(
+                  (context, i) => _DocCard(doc: docs[i]),
+                  childCount: docs.length,
+                ),
+              ),
+            )
+          else
+            SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (context, i) => _DocRow(doc: docs[i]),
+                childCount: docs.length,
+              ),
+            ),
         ],
       ),
     );
