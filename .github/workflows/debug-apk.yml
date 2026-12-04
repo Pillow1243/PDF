@@ -57,12 +57,21 @@ jobs:
 
       - name: List build output directory
         run: |
-          find build/app/outputs -name "*.apk" -type f 2>/dev/null || echo "No APKs found"
+          echo "=== APK files found ==="
+          find build/app/outputs -name "*.apk" -type f 2>/dev/null | while IFS= read -r line; do
+            echo "::error::APK_FOUND:${line}"
+          done
           ls -la build/app/outputs/flutter-apk/ 2>/dev/null || echo "flutter-apk dir not found"
 
       - name: Rename debug APK
         run: |
-          cp build/app/outputs/flutter-apk/app.apk build/app/outputs/flutter-apk/bargon-debug-1.0.0.apk
+          APK_PATH=$(find build/app/outputs -name "app.apk" -type f 2>/dev/null | head -1)
+          if [ -z "$APK_PATH" ]; then
+            echo "::error::app.apk not found in build output"
+            exit 1
+          fi
+          echo "Found APK at: $APK_PATH"
+          cp "$APK_PATH" build/app/outputs/flutter-apk/bargon-debug-1.0.0.apk
 
       - name: Audit manifest (aapt2 badging + permissions)
         run: |
